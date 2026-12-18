@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -32,6 +30,13 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+
+# Google Cloud / Firebase credentials (NO subir)
+*service-account*.json
+*gcp-key*.json
+*firebase-adminsdk*.json
+*-credentials.json
+application_default_credentials.json
 
 # vercel
 .vercel

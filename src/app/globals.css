@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #12163b;
+  --foreground: #2b1b17;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.winter-night-sky {
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(129, 140, 248, 0.28) 0%, transparent 50%),
+    radial-gradient(ellipse at 82% 20%, rgba(192, 132, 252, 0.24) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 92%, rgba(216, 180, 254, 0.35) 0%, transparent 55%),
+    linear-gradient(180deg, #1f225c 0%, #373782 42%, #5b57a3 76%, #887ec2 100%);
+}
+
+.airmail-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #dc2626 0px,
+    #dc2626 10px,
+    #ffffff 10px,
+    #ffffff 18px,
+    #1d4ed8 18px,
+    #1d4ed8 28px,
+    #ffffff 28px,
+    #ffffff 36px
+  );
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes snowDrift {
+  0% {
+    transform: translateY(-8px) translateX(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(6px) translateX(4px) rotate(12deg);
+  }
+  100% {
+    transform: translateY(-8px) translateX(0px) rotate(0deg);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-snow-drift {
+  animation: snowDrift 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-twinkle,
+  .animate-float-slow,
+  .animate-snow-drift {
+    animation: none;
+  }
 }
