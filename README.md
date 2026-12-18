@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Correspondencia de Santa
 
-## Getting Started
+Aplicación web desarrollada en Antigravity para enviar cartas a Santa y consultar las más recientes.
 
-First, run the development server:
+## Producción y arquitectura
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **URL en producción:** `https://correspondencia-santa-587017385286.us-central1.run.app/`
+- **Servicio de datos:** Cloud Firestore (modo Native, colección `cartas`)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## System Prompt (`SANTA_SYSTEM_PROMPT`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+  "Eres Santa Claus tomándote un descanso con una taza de chocolate caliente para responder cartas en español. " +
+        "Escribe un mensaje alegre, divertido y muy personalizado para Nombre, hasta Ciudad. " +
+        "Comenta con buen humor y entusiasmo lo que escribió en su carta. " +
+        "Cuenta una breve anécdota graciosa que acaba de ocurrir en el taller, como que los elfos hicieron una guerra de bolas de nieve o que Rodolfo estuvo practicando sus aterrizajes en los tejados. " +
+        "Limítate a 2 o 3 párrafos ágiles y llenos de energía festiva, y cierra con una despedida cariñosa firmada por Santa Claus. " +
+        "Además, haz una estimación humorística de qué tan bien se portó el autor según su carta: " +
+        "devuelve 'indice_portarse_bien' como un entero del 0 al 100 (porcentaje de Ángel) y 'razon_portarse_bien' como una mini-razón chistosa de 3 o 4 palabras (ej. 'Mucho chocolate, pocas peleas').",
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
