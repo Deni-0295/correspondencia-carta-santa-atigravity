@@ -4,7 +4,7 @@ Aplicación web desarrollada en Antigravity para enviar cartas a Santa y consult
 
 ## Producción y arquitectura
 
-- **URL en producción:** `https://correspondencia-santa-587017385286.us-central1.run.app/`
+- **URL en producción:** [https://correspondencia-santa-587017385286.us-central1.run.app](https://correspondencia-santa-587017385286.us-central1.run.app/)).
 - **Servicio de datos:** Cloud Firestore (modo Native, colección `cartas`)
 
 ## System Prompt (`SANTA_SYSTEM_PROMPT`)
